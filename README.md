@@ -22,18 +22,18 @@ npm run build      # проверка типов и сборка в dist/
 npm run e2e        # проверка в браузере (после npm run build)
 ```
 
-## Публикация на Cloudflare Pages
+## Публикация на Cloudflare
 
-1. В панели Cloudflare откройте **Workers & Pages**, нажмите **Create**, вкладка **Pages**, затем **Connect to Git**.
-2. Выберите репозиторий `whiskm/Cmd-Linux-Laba`.
-3. Настройки сборки:
-   - Framework preset: `None`
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Переменная окружения `NODE_VERSION` = `22` (или оставьте файл `.nvmrc`).
-4. Нажмите **Save and Deploy**. Сайт появится по адресу `https://<имя-проекта>.pages.dev`.
+Сайт публикуется как Cloudflare Worker со статическими файлами. Настройки лежат в `wrangler.jsonc`: папка `dist`, имя `cmd-linux-laba`.
 
-Каждый push в `main` обновляет сайт. Остальные ветки получают отдельные preview-адреса. Файл `public/_headers` задаёт кэширование: `sw.js` и `index.html` не кэшируются, файлы из `assets/` кэшируются навсегда (в их именах есть хеш).
+1. В панели Cloudflare откройте **Workers & Pages**, нажмите **Create** и подключите репозиторий `whiskm/Cmd-Linux-Laba`.
+2. Build command: `npm run build`.
+3. Deploy command: `npx wrangler deploy`.
+4. Root directory: `/`.
+
+Сайт появится по адресу `https://cmd-linux-laba.<ваш-поддомен>.workers.dev`. Каждый push в `main` обновляет его.
+
+Файл `public/_headers` задаёт кэширование: `sw.js` и `index.html` не кэшируются, файлы из `assets/` кэшируются навсегда (в их именах есть хеш).
 
 ## Как устроен код
 
