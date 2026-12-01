@@ -1,0 +1,15 @@
+{
+  "name": "Cmd Linux Laba: тренажёр команд Linux",
+  "short_name": "Linux Laba",
+  "description": "Эмулятор терминала, зачёт, методичка и статистика для подготовки к лабораторной работе.",
+  "lang": "ru",
+  "start_url": "/#/terminal",
+  "display": "standalone",
+  "background_color": "#f1eff4",
+  "theme_color": "#300a24",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
